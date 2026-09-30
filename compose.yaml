@@ -9,7 +9,12 @@ services:
       - 5433:5432
     volumes:
       - data-volume:/var/lib/postgresql/data
-
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://exam_user:dev_password@db:5432/exam_assistant
 
 
 volumes:
