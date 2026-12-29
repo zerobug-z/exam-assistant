@@ -1,5 +1,19 @@
 services:
+  app:
+    build: .
+    ports:
+      - "8001:80"
+    environment:
+      DATABASE_URL: postgresql://anton:${DATABASE_PASSWORD}@postgres:5432/exam-assistant
+    depends_on:
+      postgres:
+        condition: service_healthy
   postgres:
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "anton", "-d", "exam-assistant" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
     container_name: postgres
     image: postgres:16
     environment:
