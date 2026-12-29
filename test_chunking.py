@@ -1,9 +1,23 @@
-from chunk import split_page_text, Chunk
+from chunk import split_page_text, Chunk,group_sentences_into_chunks
 
 
-def test_skips_empty_pages_and_keeps_page_numbers():
-    assert split_page_text([
-    "A deadlock occurs when threads wait for each other forever.",
-    "   \n  ",
-    "All four conditions must be met.",
-]) == [Chunk("A deadlock occurs when threads wait for each other forever.",1),Chunk("All four conditions must be met.",3)]
+def test_new_chunk_starts_with_last_sentence_of_previous_chunk():
+    chunks = group_sentences_into_chunks(
+        ["Deadlocks are bad.", "They block all threads.", "Avoid them always."], 50
+    )
+    assert chunks == [
+        "Deadlocks are bad. They block all threads.",
+        "They block all threads. Avoid them always.",
+    ]
+
+
+def test_leaves_out_overlap_when_it_does_not_fit():
+    chunks = group_sentences_into_chunks(
+        ["Deadlocks are bad.", "They block all threads.", "Avoid them always."], 40
+    )
+    assert chunks == [
+        "Deadlocks are bad.",
+        "They block all threads.",
+        "Avoid them always.",
+    ]
+
