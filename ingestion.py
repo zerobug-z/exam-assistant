@@ -1,7 +1,3 @@
-from importlib import readers
-from pydoc import pager
-
-from anyio.streams import file
 from pypdf import PdfReader
 
 
